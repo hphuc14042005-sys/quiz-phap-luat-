@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm Ôn Tập Môn Pháp Luật - Trọn Bộ 92 Câu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.25s ease-out forwards',
+                        'pop-in': 'popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(4px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Tùy chỉnh thanh cuộn gọn gàng cho lưới 92 câu */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Sticky Header: Tiêu đề, Thống kê trực tiếp & Nút Xáo trộn -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo & Tên bài ôn tập -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-200 shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Ôn Tập Môn Pháp Luật</h1>
+                        <p class="text-xs text-slate-500 font-medium">Ngân hàng đầy đủ 92 câu hỏi trắc nghiệm</p>
+                    </div>
+                </div>
+
+                <!-- Bảng thống kê nhanh & Nút thao tác -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+                    <!-- Thống kê Tiến độ / Đúng / Sai / Điểm hệ 10 -->
+                    <div class="flex items-center gap-2 sm:gap-3 bg-slate-100/90 px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold">
+                        <div class="flex items-center gap-1 text-slate-600" title="Số câu đã làm">
+                            <span class="hidden md:inline">Tiến độ:</span>
+                            <span id="stat-progress" class="text-sky-600 font-bold">0/92</span>
+                        </div>
+                        <span class="text-slate-300">|</span>
+                        <div class="flex items-center gap-1 text-emerald-600" title="Số câu trả lời đúng">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            <span id="stat-correct">0</span>
+                        </div>
+                        <span class="text-slate-300">|</span>
+                        <div class="flex items-center gap-1 text-rose-600" title="Số câu trả lời sai">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                            <span id="stat-wrong">0</span>
+                        </div>
+                        <span class="text-slate-300">|</span>
+                        <div class="flex items-center gap-1 text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-200/80" title="Điểm quy đổi hệ 10">
+                            <span>Điểm:</span>
+                            <span id="stat-score10" class="font-extrabold">0.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút mở Bảng điều hướng nhanh trên Mobile -->
+                    <button onclick="toggleMobileNav()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-200 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+                        </svg>
+                        <span>Bảng câu</span>
+                    </button>
+
+                    <!-- Nút Xáo trộn câu hỏi & Làm lại -->
+                    <button onclick="shuffleAndRestart(false)" title="Xáo ngẫu nhiên thứ tự câu hỏi và đáp án A, B, C, D"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-semibold text-xs sm:text-sm shadow-sm shadow-sky-200 transition-all cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span class="hidden sm:inline">Xáo trộn câu hỏi & Làm lại</span>
+                        <span class="sm:hidden">Xáo trộn</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh tiến trình trực quan -->
+            <div class="w-full bg-slate-200/80 h-1.5 rounded-full mt-2.5 overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-sky-500 via-blue-500 to-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast thông báo (thay thế alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+            <span id="toast-msg">Đã xáo trộn câu hỏi và đáp án!</span>
+        </div>
+    </div>
+
+    <!-- Modal Chúc Mừng Khi Hoàn Thành Toàn Bộ -->
+    <div id="completion-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 animate-pop-in text-center space-y-5 relative">
+            <button onclick="closeModal()" aria-label="Đóng thông báo" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-sky-200">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+
+            <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
+                    Hoàn thành bài luyện tập!
+                </span>
+                <h2 class="text-2xl font-extrabold text-slate-900">
+                    Bạn đạt <span id="modal-score10" class="text-sky-600">0.0</span> / 10 điểm
+                </h2>
+                <p id="modal-subtitle" class="text-sm text-slate-600">
+                    Trả lời đúng <strong id="modal-correct">0</strong>/<strong id="modal-total">92</strong> câu hỏi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">Số câu đúng</div>
+                    <div id="modal-stat-correct" class="text-lg font-extrabold text-emerald-600">0</div>
+                </div>
+                <div class="border-x border-slate-200">
+                    <div class="text-xs text-slate-500 font-medium">Số câu sai</div>
+                    <div id="modal-stat-wrong" class="text-lg font-extrabold text-rose-600">0</div>
+                </div>
+                <div>
+                    <div class="text-xs text-slate-500 font-medium">Tỷ lệ đúng</div>
+                    <div id="modal-stat-percent" class="text-lg font-extrabold text-sky-600">0%</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button onclick="shuffleAndRestart(false)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md shadow-sky-200 transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    Xáo trộn câu mỗi khi làm xong
+                </button>
+                <button id="modal-btn-wrong" onclick="shuffleAndRestart(true)" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-sm transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    Chỉ làm lại các câu sai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layout Chính: Bộ lọc chuyên đề + Khu vực câu hỏi + Sidebar điều hướng nhanh -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        
+        <!-- Thanh lọc theo phạm vi chuyên đề -->
+        <section class="mb-6 bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-sky-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+                    Chọn phạm vi ôn tập theo chương:
+                </span>
+
+                <!-- Tùy chọn bật/tắt Chỉ làm lại các câu sai -->
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 transition-colors">
+                    <input type="checkbox" id="toggle-wrong-only" onchange="handleWrongOnlyToggle(this.checked)" class="w-4 h-4 rounded text-sky-600 focus:ring-sky-500 border-slate-300 cursor-pointer">
+                    <span class="text-xs font-semibold text-slate-700">Chỉ làm lại các câu sai</span>
+                </label>
+            </div>
+
+            <!-- Các nút chọn chương -->
+            <div id="topic-filters" class="flex flex-wrap gap-2">
+                <!-- Render bằng JS -->
+            </div>
+        </section>
+
+        <!-- Lưới 2 cột: Cột trái (Danh sách câu hỏi + Tổng kết), Cột phải (Bảng điều hướng nhanh 1-92) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Cột trái: Danh sách câu hỏi -->
+            <main class="lg:col-span-8 space-y-5">
+                <div id="questions-list" class="space-y-5">
+                    <!-- Các thẻ câu hỏi được render động -->
+                </div>
+
+                <!-- Bảng Tổng Kết Cuối Trang (Luôn hiển thị ở cuối để dễ theo dõi & bấm xáo trộn khi làm xong) -->
+                <section id="bottom-summary" class="bg-gradient-to-br from-white to-sky-50/80 rounded-3xl p-6 sm:p-8 border-2 border-sky-200/90 shadow-md text-center space-y-5">
+                    <div class="space-y-1.5">
+                        <span id="bottom-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700">
+                            Tổng kết quá trình ôn tập
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                            Kết quả hiện tại: <span id="bottom-correct" class="text-emerald-600">0</span>/<span id="bottom-total">92</span> câu đúng
+                            <span class="text-sky-600">(<span id="bottom-score10">0.0</span> điểm)</span>
+                        </h2>
+                        <p id="bottom-desc" class="text-sm text-slate-600 max-w-xl mx-auto">
+                            Sau khi làm xong, bạn có thể bấm nút bên dưới để xáo trộn toàn bộ thứ tự câu hỏi và 4 đáp án A, B, C, D nhằm luyện tập phản xạ ghi nhớ tốt nhất.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                        <button onclick="shuffleAndRestart(false)"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 active:scale-[0.98] text-white font-bold text-sm sm:text-base shadow-lg shadow-sky-200 transition-all cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            Xáo trộn câu mỗi khi làm xong
+                        </button>
+
+                        <button id="bottom-btn-wrong" onclick="shuffleAndRestart(true)"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white hover:bg-amber-50 text-amber-700 border border-amber-300 font-bold text-sm transition-all cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9" />
+                            </svg>
+                            Chỉ làm lại các câu sai (<span id="bottom-wrong-count">0</span>)
+                        </button>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Cột phải (Desktop) / Drawer (Mobile): Bảng điều hướng nhanh số thứ tự câu -->
+            <aside id="navigator-drawer" class="hidden lg:block lg:col-span-4 lg:sticky lg:top-24 fixed inset-0 z-50 lg:z-10 bg-slate-900/50 lg:bg-transparent p-4 lg:p-0 flex items-end sm:items-center justify-center">
+                <div class="bg-white w-full max-w-md lg:max-w-none rounded-3xl lg:rounded-2xl p-5 border border-slate-200 shadow-xl lg:shadow-sm space-y-4 max-h-[85vh] flex flex-col">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">Mục lục câu hỏi</h3>
+                            <p class="text-xs text-slate-500">Bấm vào số câu để di chuyển nhanh</p>
+                        </div>
+                        <button onclick="toggleMobileNav()" class="lg:hidden w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Chú thích màu sắc trạng thái -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</span>
+                    </div>
+
+                    <!-- Lưới các nút số 1..92 -->
+                    <div id="nav-grid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2 overflow-y-auto custom-scrollbar pr-1 py-1">
+                        <!-- Render bằng JS -->
+                    </div>
+
+                    <!-- Nút cuộn lên đầu trang -->
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer">
+                            ↑ Lên đầu trang
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Nguồn dữ liệu: <strong>Ngân hàng 92 câu hỏi ôn tập môn Pháp luật (Ngan_hang_92_cau_hoi_phap_luat_day_du-v3)</strong></p>
+            <p>Phục vụ ôn tập môn học • Chấm điểm tức thì & Xáo trộn ngẫu nhiên</p>
+        </div>
+    </footer>
+
+    <script>
+        // Danh sách các chuyên đề lọc theo đúng phạm vi yêu cầu
+        const TOPICS = [
+            { id: 'all', label: 'Tất cả 92 câu', min: 1, max: 92 },
+            { id: 't1', label: 'Câu 1–23: Nhà nước & Hiến pháp', min: 1, max: 23 },
+            { id: 't2', label: 'Câu 24–40: Luật Dân sự', min: 24, max: 40 },
+            { id: 't3', label: 'Câu 41–56: Luật Lao động', min: 41, max: 56 },
+            { id: 't4', label: 'Câu 57–67: Luật Hành chính', min: 57, max: 67 },
+            { id: 't5', label: 'Câu 68–86: Luật Hình sự', min: 68, max: 86 },
+            { id: 't6', label: 'Câu 87–92: Tham nhũng & Người tiêu dùng', min: 87, max: 92 }
+        ];
+
+        // Dữ liệu đầy đủ 92 câu hỏi, 4 đáp án A-D, đáp án đúng (0=A, 1=B, 2=C, 3=D) và giải thích chi tiết từ tài liệu
+        const RAW_QUESTIONS = [
+            {
+                id: 1,
+                question: "Theo tài liệu, Nhà nước là gì?",
+                options: [
+                    "Bộ máy quyền lực đặc biệt, tổ chức chặt chẽ để thực thi chủ quyền và quản lý xã hội bằng pháp luật",
+                    "Một tổ chức tự nguyện",
+                    "Một tổ chức kinh tế",
+                    "Một cơ quan xét xử"
+                ],
+                correct: 0,
+                explanation: "Nhà nước là bộ máy quyền lực đặc biệt, được tổ chức chặt chẽ để thực thi chủ quyền quốc gia, tổ chức và quản lý xã hội bằng pháp luật."
+            },
+            {
+                id: 2,
+                question: "Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là nhà nước như thế nào?",
+                options: [
+                    "Nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân",
+                    "Nhà nước của riêng cơ quan hành chính",
+                    "Nhà nước tự quản của doanh nghiệp",
+                    "Nhà nước quân chủ"
+                ],
+                correct: 0,
+                explanation: "Là nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân."
+            },
+            {
+                id: 3,
+                question: "Theo tài liệu, tất cả quyền lực nhà nước thuộc về ai?",
+                options: [
+                    "Chính phủ",
+                    "Quốc hội",
+                    "Nhân dân",
+                    "Tòa án"
+                ],
+                correct: 2,
+                explanation: "Tất cả quyền lực nhà nước thuộc về Nhân dân; Nhân dân thực hiện bằng dân chủ trực tiếp và dân chủ đại diện."
+            },
+            {
+                id: 4,
+                question: "Cơ quan quyền lực nhà nước cao nhất là:",
+                options: [
+                    "Chính phủ",
+                    "Quốc hội",
+                    "Hội đồng nhân dân",
+                    "Ủy ban nhân dân"
+                ],
+                correct: 1,
+                explanation: "Quốc hội là cơ quan quyền lực nhà nước cao nhất."
+            },
+            {
+                id: 5,
+                question: "Hội đồng nhân dân được tổ chức ở những cấp nào theo tài liệu?",
+                options: [
+                    "Cấp tỉnh và cấp xã",
+                    "Chỉ cấp tỉnh",
+                    "Chỉ cấp xã",
+                    "Cấp huyện và cấp xã"
+                ],
+                correct: 0,
+                explanation: "Cấp tỉnh, thành phố trực thuộc trung ương và cấp xã, phường."
+            },
+            {
+                id: 6,
+                question: "Cơ quan hành chính nhà nước cao nhất là:",
+                options: [
+                    "Quốc hội",
+                    "Chính phủ",
+                    "Tòa án nhân dân tối cao",
+                    "Viện kiểm sát nhân dân tối cao"
+                ],
+                correct: 1,
+                explanation: "Chính phủ là cơ quan hành chính nhà nước cao nhất."
+            },
+            {
+                id: 7,
+                question: "Ủy ban nhân dân được tổ chức ở:",
+                options: [
+                    "Cấp tỉnh và cấp xã",
+                    "Chỉ cấp tỉnh",
+                    "Chỉ cấp xã",
+                    "Cấp trung ương"
+                ],
+                correct: 0,
+                explanation: "Cấp tỉnh, thành phố trực thuộc trung ương và cấp xã, phường."
+            },
+            {
+                id: 8,
+                question: "Theo tài liệu, cơ quan có thẩm quyền xét xử cao nhất là:",
+                options: [
+                    "Tòa án nhân dân cấp tỉnh",
+                    "Tòa án nhân dân khu vực",
+                    "Tòa án nhân dân tối cao",
+                    "Viện kiểm sát nhân dân tối cao"
+                ],
+                correct: 2,
+                explanation: "Tòa án nhân dân tối cao."
+            },
+            {
+                id: 9,
+                question: "Viện kiểm sát nhân dân có chức năng nào?",
+                options: [
+                    "Ban hành luật",
+                    "Thực hành quyền công tố, kiểm sát hoạt động tư pháp",
+                    "Tổ chức bầu cử",
+                    "Quản lý doanh nghiệp"
+                ],
+                correct: 1,
+                explanation: "Thực hành quyền công tố, kiểm sát hoạt động tư pháp. Mục 9 cũng nêu các thành tố hệ thống pháp luật: quy phạm pháp luật, chế định pháp luật, ngành luật."
+            },
+            {
+                id: 10,
+                question: "Văn bản quy phạm pháp luật phải được ban hành:",
+                options: [
+                    "Theo đúng thẩm quyền, hình thức, trình tự, thủ tục",
+                    "Chỉ cần có chữ ký cá nhân",
+                    "Không cần theo trình tự",
+                    "Theo thỏa thuận của người dân"
+                ],
+                correct: 0,
+                explanation: "Theo đúng thẩm quyền, hình thức, trình tự, thủ tục theo luật."
+            },
+            {
+                id: 11,
+                question: "Quy phạm pháp luật có đặc điểm nào?",
+                options: [
+                    "Chỉ áp dụng một lần",
+                    "Là quy tắc xử sự chung, bắt buộc chung, được Nhà nước bảo đảm thực hiện",
+                    "Chỉ áp dụng trong gia đình",
+                    "Không có hiệu lực bắt buộc"
+                ],
+                correct: 1,
+                explanation: "Là quy tắc xử sự chung, có hiệu lực bắt buộc chung, áp dụng lặp lại nhiều lần."
+            },
+            {
+                id: 12,
+                question: "Thông thường, quy phạm pháp luật gồm:",
+                options: [
+                    "Giả định, quy định, chế tài",
+                    "Mở đầu, nội dung, kết luận",
+                    "Chủ thể, khách thể",
+                    "Quyền và nghĩa vụ"
+                ],
+                correct: 0,
+                explanation: "Ba bộ phận: giả định, quy định và chế tài."
+            },
+            {
+                id: 13,
+                question: "Bộ phận giả định nêu lên:",
+                options: [
+                    "Biện pháp xử phạt",
+                    "Điều kiện, hoàn cảnh có thể xảy ra",
+                    "Cách xử sự phải thực hiện",
+                    "Cơ quan xét xử"
+                ],
+                correct: 1,
+                explanation: "Dự kiến điều kiện, hoàn cảnh mà chủ thể có thể gặp phải."
+            },
+            {
+                id: 14,
+                question: "Bộ phận quy định nêu lên:",
+                options: [
+                    "Cách xử sự được, không được hoặc buộc phải thực hiện",
+                    "Mức phạt",
+                    "Thời hạn văn bản",
+                    "Cơ quan ban hành"
+                ],
+                correct: 0,
+                explanation: "Nêu cách xử sự được, không được hoặc buộc phải thực hiện."
+            },
+            {
+                id: 15,
+                question: "Bộ phận chế tài quy định:",
+                options: [
+                    "Điều kiện phát sinh quan hệ",
+                    "Biện pháp cưỡng chế, trừng phạt có thể áp dụng khi vi phạm",
+                    "Quyền tự do kinh doanh",
+                    "Cách thức bầu cử"
+                ],
+                correct: 1,
+                explanation: "Các biện pháp cưỡng chế mang tính trừng phạt đối với chủ thể vi phạm."
+            },
+            {
+                id: 16,
+                question: "Văn bản nào sau đây được tài liệu liệt kê là văn bản quy phạm pháp luật?",
+                options: [
+                    "Hiến pháp",
+                    "Thư cá nhân",
+                    "Tin nhắn riêng",
+                    "Biên bản ghi chú cá nhân"
+                ],
+                correct: 0,
+                explanation: "Tài liệu nêu Hiến pháp, nghị quyết của Quốc hội, Bộ luật, Luật, nghị quyết UBTVQH, nghị định Chính phủ, thông tư Bộ trưởng, nghị quyết HĐND..."
+            },
+            {
+                id: 17,
+                question: "Văn bản có giá trị pháp lý cao nhất trong hệ thống văn bản quy phạm pháp luật Việt Nam là:",
+                options: [
+                    "Nghị định",
+                    "Thông tư",
+                    "Hiến pháp",
+                    "Nghị quyết HĐND"
+                ],
+                correct: 2,
+                explanation: "Hiến pháp."
+            },
+            {
+                id: 18,
+                question: "Theo tài liệu, Hiến pháp năm 2013 có hiệu lực từ ngày:",
+                options: [
+                    "01/01/2014",
+                    "01/01/2013",
+                    "16/6/2025",
+                    "02/9/2014"
+                ],
+                correct: 0,
+                explanation: "Có hiệu lực từ ngày 01/01/2014; tài liệu nêu được sửa đổi, bổ sung bởi Nghị quyết 203/2025/QH15 ngày 16/6/2025."
+            },
+            {
+                id: 19,
+                question: "Tài liệu liệt kê các bản Hiến pháp Việt Nam gồm:",
+                options: [
+                    "1946, 1959, 1980, 1992, 2013",
+                    "1945, 1954, 1975, 1986, 2013",
+                    "1959, 1975, 1986, 2000, 2013",
+                    "1946, 1960, 1980, 1990, 2013"
+                ],
+                correct: 0,
+                explanation: "Các bản Hiến pháp: 1946, 1959, 1980, 1992 và 2013."
+            },
+            {
+                id: 20,
+                question: "Quyền con người được hiểu là:",
+                options: [
+                    "Nhu cầu, lợi ích tự nhiên, vốn có của con người được ghi nhận và bảo vệ",
+                    "Quyền chỉ dành cho người có quốc tịch",
+                    "Quyền chỉ phát sinh từ hợp đồng",
+                    "Quyền do doanh nghiệp cấp"
+                ],
+                correct: 0,
+                explanation: "Là những nhu cầu, lợi ích tự nhiên, vốn có của con người được ghi nhận và bảo vệ."
+            },
+            {
+                id: 21,
+                question: "Quyền công dân gắn với yếu tố nào?",
+                options: [
+                    "Quốc tịch và mối quan hệ cá nhân với Nhà nước",
+                    "Nơi làm việc",
+                    "Tài sản sở hữu",
+                    "Độ tuổi lao động"
+                ],
+                correct: 0,
+                explanation: "Quyền công dân gắn với chế định quốc tịch, được Hiến pháp và pháp luật quốc gia bảo đảm."
+            },
+            {
+                id: 22,
+                question: "Quyền con người, quyền công dân chỉ có thể bị hạn chế:",
+                options: [
+                    "Theo quy định của luật trong trường hợp cần thiết",
+                    "Bất cứ khi nào cơ quan yêu cầu",
+                    "Theo ý kiến cá nhân",
+                    "Không bao giờ"
+                ],
+                correct: 0,
+                explanation: "Theo luật, trong trường hợp cần thiết vì quốc phòng, an ninh, trật tự an toàn xã hội, đạo đức xã hội, sức khỏe cộng đồng."
+            },
+            {
+                id: 23,
+                question: "Theo Điều 15 được trích trong tài liệu, quyền công dân:",
+                options: [
+                    "Không tách rời nghĩa vụ công dân",
+                    "Không liên quan nghĩa vụ",
+                    "Cho phép xâm phạm quyền người khác",
+                    "Chỉ áp dụng với người trưởng thành"
+                ],
+                correct: 0,
+                explanation: "Quyền công dân không tách rời nghĩa vụ; mọi người tôn trọng quyền người khác; công dân thực hiện nghĩa vụ với Nhà nước và xã hội."
+            },
+            {
+                id: 24,
+                question: "Luật Dân sự điều chỉnh chủ yếu:",
+                options: [
+                    "Quan hệ tài sản và quan hệ nhân thân trên cơ sở bình đẳng, độc lập",
+                    "Quan hệ hình sự",
+                    "Quan hệ quản lý hành chính",
+                    "Quan hệ bầu cử"
+                ],
+                correct: 0,
+                explanation: "Luật Dân sự điều chỉnh quan hệ tài sản mang tính hàng hóa-tiền tệ và quan hệ nhân thân trên cơ sở bình đẳng, độc lập."
+            },
+            {
+                id: 25,
+                question: "Phương pháp điều chỉnh đặc trưng của Luật Dân sự là:",
+                options: [
+                    "Mệnh lệnh đơn phương",
+                    "Tôn trọng bình đẳng, thỏa thuận của các chủ thể",
+                    "Quyền uy phục tùng",
+                    "Cưỡng chế hình sự"
+                ],
+                correct: 1,
+                explanation: "Tôn trọng sự bình đẳng, thỏa thuận của các chủ thể."
+            },
+            {
+                id: 26,
+                question: "Theo Bộ luật Dân sự được nêu trong tài liệu, tài sản gồm:",
+                options: [
+                    "Vật, tiền, giấy tờ có giá và quyền tài sản",
+                    "Chỉ nhà và đất",
+                    "Chỉ tiền và vàng",
+                    "Vật và quyền nhân thân"
+                ],
+                correct: 0,
+                explanation: "Tài sản gồm vật, tiền, giấy tờ có giá và quyền tài sản; phân loại động sản, bất động sản; hiện có hoặc hình thành trong tương lai."
+            },
+            {
+                id: 27,
+                question: "Quyền sở hữu gồm ba quyền năng:",
+                options: [
+                    "Chiếm hữu, sử dụng, định đoạt",
+                    "Mua, bán, thuê",
+                    "Khiếu nại, tố cáo, khởi kiện",
+                    "Quản lý, xử phạt, kiểm tra"
+                ],
+                correct: 0,
+                explanation: "Chiếm hữu, sử dụng và định đoạt."
+            },
+            {
+                id: 28,
+                question: "Quyền sử dụng là quyền:",
+                options: [
+                    "Khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản",
+                    "Chuyển giao quyền sở hữu",
+                    "Từ bỏ tài sản",
+                    "Tịch thu tài sản"
+                ],
+                correct: 0,
+                explanation: "Khai thác công dụng, hưởng hoa lợi, lợi tức từ tài sản."
+            },
+            {
+                id: 29,
+                question: "Quyền định đoạt bao gồm:",
+                options: [
+                    "Chỉ bảo quản tài sản",
+                    "Chuyển giao, từ bỏ quyền sở hữu, tiêu dùng hoặc tiêu hủy tài sản",
+                    "Chỉ sử dụng tài sản",
+                    "Chỉ cho mượn tài sản"
+                ],
+                correct: 1,
+                explanation: "Chuyển giao quyền sở hữu, từ bỏ quyền sở hữu, tiêu dùng hoặc tiêu hủy tài sản."
+            },
+            {
+                id: 30,
+                question: "Quyền khác đối với tài sản là quyền của chủ thể:",
+                options: [
+                    "Trực tiếp nắm giữ, chi phối tài sản thuộc sở hữu của chủ thể khác",
+                    "Sở hữu mọi tài sản",
+                    "Tự ý chiếm đoạt tài sản",
+                    "Ban hành quy định về tài sản"
+                ],
+                correct: 0,
+                explanation: "Quyền trực tiếp nắm giữ, chi phối tài sản thuộc quyền sở hữu của chủ thể khác."
+            },
+            {
+                id: 31,
+                question: "Quyền đối với bất động sản liền kề nhằm mục đích:",
+                options: [
+                    "Phục vụ khai thác một bất động sản khác",
+                    "Chuyển quyền sở hữu nhà nước",
+                    "Tịch thu bất động sản",
+                    "Xác lập quyền thừa kế"
+                ],
+                correct: 0,
+                explanation: "Được thực hiện trên bất động sản chịu hưởng quyền để phục vụ khai thác bất động sản hưởng quyền."
+            },
+            {
+                id: 32,
+                question: "Quyền hưởng dụng cho phép chủ thể:",
+                options: [
+                    "Khai thác công dụng, hưởng hoa lợi, lợi tức tài sản của người khác trong thời hạn nhất định",
+                    "Bán tài sản của người khác",
+                    "Chiếm hữu vĩnh viễn tài sản",
+                    "Tự ý thay đổi chủ sở hữu"
+                ],
+                correct: 0,
+                explanation: "Khai thác công dụng và hưởng hoa lợi, lợi tức đối với tài sản thuộc sở hữu người khác trong thời hạn nhất định."
+            },
+            {
+                id: 33,
+                question: "Quyền bề mặt liên quan đến:",
+                options: [
+                    "Mặt đất, mặt nước, khoảng không gian và lòng đất thuộc quyền sử dụng đất của chủ thể khác",
+                    "Chỉ quyền sở hữu động sản",
+                    "Quyền tác giả",
+                    "Quyền kết hôn"
+                ],
+                correct: 0,
+                explanation: "Quyền đối với mặt đất, mặt nước, khoảng không gian trên mặt đất, mặt nước và lòng đất mà quyền sử dụng đất thuộc chủ thể khác."
+            },
+            {
+                id: 34,
+                question: "Quan hệ nhân thân là quan hệ phát sinh từ:",
+                options: [
+                    "Giá trị tinh thần, trí tuệ và gắn liền với chủ thể",
+                    "Việc mua bán hàng hóa đơn thuần",
+                    "Việc nộp thuế",
+                    "Hoạt động xử phạt"
+                ],
+                correct: 0,
+                explanation: "Quan hệ phát sinh từ giá trị tinh thần, trí tuệ và gắn liền với chủ thể."
+            },
+            {
+                id: 35,
+                question: "Ví dụ về quan hệ nhân thân gắn với tài sản là:",
+                options: [
+                    "Quyền tác giả, quyền sở hữu công nghiệp, quyền đối với giống cây trồng",
+                    "Quyền được khai sinh",
+                    "Quyền kết hôn",
+                    "Quyền thay đổi họ tên"
+                ],
+                correct: 0,
+                explanation: "Các quyền tác giả, sở hữu công nghiệp và quyền đối với giống cây trồng."
+            },
+            {
+                id: 36,
+                question: "Nội dung nào là quan hệ nhân thân không gắn với tài sản?",
+                options: [
+                    "Quyền đối với họ, tên; quyền kết hôn; quyền ly hôn",
+                    "Quyền tác giả",
+                    "Quyền sở hữu công nghiệp",
+                    "Quyền đối với giống cây trồng"
+                ],
+                correct: 0,
+                explanation: "Ví dụ: quyền họ tên, xác định dân tộc, khai sinh, khai tử, hiến xác, kết hôn, bình đẳng vợ chồng, ly hôn."
+            },
+            {
+                id: 37,
+                question: "Hợp đồng dân sự là sự thỏa thuận nhằm:",
+                options: [
+                    "Xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự",
+                    "Xử phạt người vi phạm",
+                    "Ban hành luật",
+                    "Xác định tội phạm"
+                ],
+                correct: 0,
+                explanation: "Sự thỏa thuận giữa các bên về xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự."
+            },
+            {
+                id: 38,
+                question: "Hình thức hợp đồng dân sự theo tài liệu gồm:",
+                options: [
+                    "Lời nói, văn bản hoặc hành vi cụ thể",
+                    "Chỉ văn bản",
+                    "Chỉ lời nói",
+                    "Chỉ công chứng"
+                ],
+                correct: 0,
+                explanation: "Hợp đồng có thể thể hiện bằng lời nói, văn bản hoặc hành vi cụ thể. Giao dịch có hiệu lực khi đáp ứng các điều kiện được tài liệu nêu."
+            },
+            {
+                id: 39,
+                question: "Theo tài liệu, giao dịch dân sự do người chưa đủ 6 tuổi xác lập, thực hiện bởi:",
+                options: [
+                    "Người đại diện theo pháp luật",
+                    "Bất kỳ người quen nào",
+                    "Người bán hàng",
+                    "Cơ quan công an"
+                ],
+                correct: 0,
+                explanation: "Do người đại diện theo pháp luật xác lập, thực hiện; giao dịch đáp ứng nhu cầu thiết yếu hằng ngày không bị vô hiệu theo nội dung tài liệu."
+            },
+            {
+                id: 40,
+                question: "Người gây thiệt hại do lỗi cố ý hoặc vô ý xâm phạm các quyền, lợi ích hợp pháp của người khác thì:",
+                options: [
+                    "Phải bồi thường nếu gây thiệt hại",
+                    "Không phải chịu trách nhiệm",
+                    "Chỉ xin lỗi",
+                    "Chỉ bị nhắc nhở"
+                ],
+                correct: 0,
+                explanation: "Người gây thiệt hại phải bồi thường theo nội dung tài liệu."
+            },
+            {
+                id: 41,
+                question: "Luật Lao động điều chỉnh:",
+                options: [
+                    "Quan hệ lao động và quan hệ liên quan đến lao động",
+                    "Quan hệ tài sản và nhân thân",
+                    "Quan hệ tội phạm",
+                    "Quan hệ tín ngưỡng"
+                ],
+                correct: 0,
+                explanation: "Gồm quan hệ lao động và quan hệ liên quan đến lao động."
+            },
+            {
+                id: 42,
+                question: "Phương pháp điều chỉnh của Luật Lao động gồm:",
+                options: [
+                    "Thỏa thuận, mệnh lệnh và thông qua hoạt động tổ chức đại diện người lao động",
+                    "Chỉ cưỡng chế",
+                    "Chỉ bình đẳng tuyệt đối",
+                    "Chỉ quyền uy phục tùng"
+                ],
+                correct: 0,
+                explanation: "Gồm phương pháp thỏa thuận, mệnh lệnh và thông qua hoạt động tổ chức đại diện người lao động."
+            },
+            {
+                id: 43,
+                question: "Hợp đồng lao động là thỏa thuận giữa:",
+                options: [
+                    "Người lao động và người sử dụng lao động",
+                    "Người mua và người bán",
+                    "Hai cơ quan xét xử",
+                    "Hai người thừa kế"
+                ],
+                correct: 0,
+                explanation: "Thỏa thuận về việc làm có trả lương, điều kiện làm việc, quyền và nghĩa vụ của mỗi bên."
+            },
+            {
+                id: 44,
+                question: "Hợp đồng lao động không xác định thời hạn là hợp đồng:",
+                options: [
+                    "Không xác định thời hạn, thời điểm chấm dứt hiệu lực",
+                    "Có thời hạn tối đa 12 tháng",
+                    "Có thời hạn đúng 36 tháng",
+                    "Không có hiệu lực"
+                ],
+                correct: 0,
+                explanation: "Hai bên không xác định thời hạn, thời điểm chấm dứt hiệu lực."
+            },
+            {
+                id: 45,
+                question: "Hợp đồng lao động xác định thời hạn có thời gian tối đa theo tài liệu là:",
+                options: [
+                    "12 tháng",
+                    "24 tháng",
+                    "36 tháng",
+                    "48 tháng"
+                ],
+                correct: 2,
+                explanation: "Không quá 36 tháng kể từ thời điểm có hiệu lực."
+            },
+            {
+                id: 46,
+                question: "Theo tài liệu, hợp đồng xác định thời hạn đã hết hạn 30 ngày mà người lao động vẫn làm việc thì:",
+                options: [
+                    "Trở thành hợp đồng không xác định thời hạn",
+                    "Tự động vô hiệu",
+                    "Chấm dứt ngay",
+                    "Trở thành hợp đồng thử việc"
+                ],
+                correct: 0,
+                explanation: "Hợp đồng đã giao kết trở thành hợp đồng không xác định thời hạn."
+            },
+            {
+                id: 47,
+                question: "Thời hạn báo trước ít nhất khi người lao động đơn phương chấm dứt hợp đồng không xác định thời hạn theo tài liệu là:",
+                options: [
+                    "03 ngày làm việc",
+                    "15 ngày",
+                    "30 ngày",
+                    "45 ngày"
+                ],
+                correct: 3,
+                explanation: "Ít nhất 45 ngày; hợp đồng 12–36 tháng: 30 ngày; dưới 12 tháng: 03 ngày làm việc."
+            },
+            {
+                id: 48,
+                question: "Trường hợp nào người lao động có thể đơn phương chấm dứt hợp đồng không cần báo trước theo tài liệu?",
+                options: [
+                    "Bị cưỡng bức lao động hoặc bị quấy rối tình dục tại nơi làm việc",
+                    "Muốn đổi nơi ở",
+                    "Không thích đồng nghiệp",
+                    "Muốn nghỉ cuối tuần"
+                ],
+                correct: 0,
+                explanation: "Ví dụ: bị ngược đãi, đánh đập, nhục mạ, cưỡng bức lao động, quấy rối tình dục tại nơi làm việc."
+            },
+            {
+                id: 49,
+                question: "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng khi người lao động tự ý bỏ việc không lý do chính đáng từ:",
+                options: [
+                    "02 ngày làm việc liên tục",
+                    "03 ngày làm việc liên tục",
+                    "05 ngày làm việc liên tục trở lên",
+                    "10 ngày làm việc liên tục"
+                ],
+                correct: 2,
+                explanation: "Từ 05 ngày làm việc liên tục trở lên theo tài liệu."
+            },
+            {
+                id: 50,
+                question: "Thời giờ làm việc bình thường theo tài liệu không quá:",
+                options: [
+                    "08 giờ/ngày và 48 giờ/tuần",
+                    "10 giờ/ngày và 60 giờ/tuần",
+                    "06 giờ/ngày và 36 giờ/tuần",
+                    "12 giờ/ngày"
+                ],
+                correct: 0,
+                explanation: "Không quá 08 giờ trong 01 ngày và 48 giờ trong 01 tuần; giờ ban đêm từ 22h đến 06h."
+            },
+            {
+                id: 51,
+                question: "Theo tài liệu, người lao động được nghỉ Tết Âm lịch hưởng nguyên lương:",
+                options: [
+                    "01 ngày",
+                    "03 ngày",
+                    "05 ngày",
+                    "07 ngày"
+                ],
+                correct: 2,
+                explanation: "Tài liệu liệt kê: Tết Dương lịch 1 ngày; Tết Âm lịch 5 ngày; 30/4 1 ngày; 1/5 1 ngày; Quốc khánh 2 ngày; Giỗ Tổ 1 ngày; Ngày Văn hóa Việt Nam 1 ngày."
+            },
+            {
+                id: 52,
+                question: "Theo tài liệu, người lao động kết hôn được nghỉ việc riêng hưởng nguyên lương:",
+                options: [
+                    "01 ngày",
+                    "02 ngày",
+                    "03 ngày",
+                    "05 ngày"
+                ],
+                correct: 2,
+                explanation: "Kết hôn: nghỉ 03 ngày; con đẻ, con nuôi kết hôn: nghỉ 01 ngày."
+            },
+            {
+                id: 53,
+                question: "Mức lương làm thêm giờ ít nhất vào ngày nghỉ hằng tuần theo tài liệu là:",
+                options: [
+                    "150%",
+                    "200%",
+                    "250%",
+                    "300%"
+                ],
+                correct: 1,
+                explanation: "Ngày thường 150%; ngày nghỉ hằng tuần 200%; ngày lễ, tết, ngày nghỉ hưởng lương 300% (chưa kể tiền lương ngày lễ đối với người hưởng lương ngày)."
+            },
+            {
+                id: 54,
+                question: "Người lao động là người:",
+                options: [
+                    "Làm việc theo thỏa thuận, được trả lương và chịu sự quản lý, điều hành, giám sát",
+                    "Thuê mướn người khác",
+                    "Chỉ làm việc tự nguyện không lương",
+                    "Ban hành quy phạm pháp luật"
+                ],
+                correct: 0,
+                explanation: "Làm việc cho người sử dụng lao động theo thỏa thuận, được trả lương và chịu sự quản lý, điều hành, giám sát."
+            },
+            {
+                id: 55,
+                question: "Người sử dụng lao động có thể là:",
+                options: [
+                    "Doanh nghiệp, cơ quan, tổ chức, hợp tác xã, hộ gia đình hoặc cá nhân thuê mướn lao động",
+                    "Chỉ doanh nghiệp nhà nước",
+                    "Chỉ cá nhân",
+                    "Chỉ cơ quan nhà nước"
+                ],
+                correct: 0,
+                explanation: "Các chủ thể thuê mướn, sử dụng người lao động theo thỏa thuận; cá nhân phải có năng lực hành vi dân sự đầy đủ."
+            },
+            {
+                id: 56,
+                question: "Tiền lương là:",
+                options: [
+                    "Số tiền người sử dụng lao động trả theo thỏa thuận để thực hiện công việc, gồm tiền lương và khoản bổ sung khác",
+                    "Tiền người lao động tự đóng",
+                    "Khoản phạt người lao động",
+                    "Tiền thưởng do Nhà nước cấp"
+                ],
+                correct: 0,
+                explanation: "Là số tiền người sử dụng lao động trả theo thỏa thuận, gồm tiền lương và các khoản bổ sung khác."
+            },
+            {
+                id: 57,
+                question: "Luật Hành chính điều chỉnh các quan hệ phát sinh trong quá trình:",
+                options: [
+                    "Tổ chức và thực hiện hoạt động chấp hành, điều hành, quản lý nhà nước",
+                    "Mua bán dân sự",
+                    "Kết hôn",
+                    "Sáng tạo nghệ thuật"
+                ],
+                correct: 0,
+                explanation: "Điều chỉnh quan hệ phát sinh trong hoạt động chấp hành, điều hành của cơ quan có thẩm quyền và tổ chức được trao quyền quản lý."
+            },
+            {
+                id: 58,
+                question: "Luật Hành chính điều chỉnh quan hệ giữa:",
+                options: [
+                    "Cơ quan nhà nước với nhau và với tổ chức, cá nhân trong quản lý hành chính",
+                    "Chỉ người lao động với người sử dụng lao động",
+                    "Chỉ người mua với người bán",
+                    "Chỉ người phạm tội với người bị hại"
+                ],
+                correct: 0,
+                explanation: "Các quan hệ giữa cơ quan nhà nước với nhau, với tổ chức và cá nhân trong hoạt động quản lý hành chính nhà nước."
+            },
+            {
+                id: 59,
+                question: "Phương pháp điều chỉnh đặc trưng của Luật Hành chính là:",
+                options: [
+                    "Mệnh lệnh – đơn phương, quyền uy – phục tùng",
+                    "Bình đẳng – thỏa thuận",
+                    "Tự nguyện tuyệt đối",
+                    "Thương lượng ngang bằng"
+                ],
+                correct: 0,
+                explanation: "Một bên nhân danh Nhà nước ra mệnh lệnh bắt buộc, bên kia có nghĩa vụ phục tùng."
+            },
+            {
+                id: 60,
+                question: "Vi phạm hành chính là hành vi:",
+                options: [
+                    "Có lỗi, vi phạm quy định quản lý nhà nước, không phải tội phạm và bị xử phạt theo luật",
+                    "Luôn là tội phạm",
+                    "Không cần có lỗi",
+                    "Chỉ do cá nhân thực hiện"
+                ],
+                correct: 0,
+                explanation: "Là hành vi có lỗi của cá nhân, tổ chức, không phải tội phạm và bị xử phạt hành chính."
+            },
+            {
+                id: 61,
+                question: "Xử phạt vi phạm hành chính là việc người có thẩm quyền:",
+                options: [
+                    "Áp dụng hình thức xử phạt, biện pháp khắc phục hậu quả",
+                    "Tuyên án hình sự",
+                    "Giải quyết tranh chấp thừa kế",
+                    "Ban hành Hiến pháp"
+                ],
+                correct: 0,
+                explanation: "Áp dụng hình thức xử phạt, biện pháp khắc phục hậu quả theo pháp luật."
+            },
+            {
+                id: 62,
+                question: "Một hành vi vi phạm hành chính theo nguyên tắc xử phạt chỉ bị xử phạt:",
+                options: [
+                    "Một lần",
+                    "Hai lần",
+                    "Nhiều lần tùy ý",
+                    "Không giới hạn"
+                ],
+                correct: 0,
+                explanation: "Một hành vi chỉ bị xử phạt một lần; việc xử phạt phải kịp thời, công khai, khách quan, đúng thẩm quyền..."
+            },
+            {
+                id: 63,
+                question: "Vi phạm hành chính do sự kiện bất khả kháng hoặc tình thế cấp thiết thì:",
+                options: [
+                    "Không xử phạt vi phạm hành chính",
+                    "Luôn phạt tiền",
+                    "Luôn cảnh cáo",
+                    "Bị phạt gấp đôi"
+                ],
+                correct: 0,
+                explanation: "Không xử phạt vi phạm hành chính."
+            },
+            {
+                id: 64,
+                question: "Theo tài liệu, ai thuộc nhóm người có thẩm quyền xử phạt vi phạm hành chính?",
+                options: [
+                    "Chủ tịch UBND các cấp",
+                    "Mọi công dân",
+                    "Người làm chứng",
+                    "Người bị xử phạt"
+                ],
+                correct: 0,
+                explanation: "Tài liệu nêu Chủ tịch UBND các cấp, Bộ trưởng, thủ trưởng cơ quan ngang Bộ..."
+            },
+            {
+                id: 65,
+                question: "Cảnh cáo và phạt tiền được quy định và áp dụng là:",
+                options: [
+                    "Hình thức xử phạt chính",
+                    "Chỉ hình thức bổ sung",
+                    "Biện pháp dân sự",
+                    "Biện pháp khắc phục duy nhất"
+                ],
+                correct: 0,
+                explanation: "Cảnh cáo và phạt tiền chỉ được quy định, áp dụng là hình thức xử phạt chính theo tài liệu."
+            },
+            {
+                id: 66,
+                question: "Hình thức nào có thể là xử phạt bổ sung hoặc xử phạt chính theo tài liệu?",
+                options: [
+                    "Tước giấy phép/đình chỉ hoạt động; tịch thu tang vật, phương tiện; trục xuất",
+                    "Chỉ cảnh cáo",
+                    "Chỉ phạt tiền",
+                    "Chỉ bồi thường"
+                ],
+                correct: 0,
+                explanation: "Các hình thức nêu tại mục 66 có thể được quy định là bổ sung hoặc chính theo tài liệu."
+            },
+            {
+                id: 67,
+                question: "Đối với mỗi vi phạm hành chính, cá nhân, tổ chức chỉ bị áp dụng:",
+                options: [
+                    "Một hình thức xử phạt chính; có thể kèm một hoặc nhiều hình thức bổ sung",
+                    "Nhiều hình thức chính",
+                    "Chỉ hình thức bổ sung",
+                    "Không cần hình thức chính"
+                ],
+                correct: 0,
+                explanation: "Một hình thức xử phạt chính; có thể áp dụng hình thức bổ sung kèm theo."
+            },
+            {
+                id: 68,
+                question: "Luật Hình sự xác định:",
+                options: [
+                    "Hành vi nguy hiểm cho xã hội bị coi là tội phạm và hình phạt áp dụng",
+                    "Quan hệ mua bán",
+                    "Quan hệ lao động",
+                    "Quan hệ hành chính"
+                ],
+                correct: 0,
+                explanation: "Luật Hình sự quy định hành vi bị coi là tội phạm và hình phạt có thể áp dụng."
+            },
+            {
+                id: 69,
+                question: "Phương pháp điều chỉnh của Luật Hình sự theo tài liệu là:",
+                options: [
+                    "Mệnh lệnh – phục tùng",
+                    "Bình đẳng – thỏa thuận",
+                    "Tự do cam kết",
+                    "Hòa giải"
+                ],
+                correct: 0,
+                explanation: "Đối tượng điều chỉnh là quan hệ giữa Nhà nước và người/pháp nhân thương mại phạm tội; phương pháp mệnh lệnh – phục tùng."
+            },
+            {
+                id: 70,
+                question: "Tội phạm là hành vi nguy hiểm cho xã hội, có lỗi, trái pháp luật hình sự và:",
+                options: [
+                    "Phải chịu hình phạt",
+                    "Chỉ bị nhắc nhở",
+                    "Không cần chủ thể",
+                    "Luôn do tổ chức thực hiện"
+                ],
+                correct: 0,
+                explanation: "Do người có năng lực trách nhiệm hình sự thực hiện, có lỗi, trái luật hình sự và phải chịu hình phạt."
+            },
+            {
+                id: 71,
+                question: "Mặt khách quan của tội phạm là:",
+                options: [
+                    "Biểu hiện bên ngoài như hành vi, hậu quả, quan hệ nhân quả, công cụ, phương tiện, thời gian, địa điểm",
+                    "Lỗi và động cơ",
+                    "Quan hệ xã hội được bảo vệ",
+                    "Độ tuổi của người phạm tội"
+                ],
+                correct: 0,
+                explanation: "Gồm hành vi, hậu quả, quan hệ nhân quả và các biểu hiện bên ngoài khác."
+            },
+            {
+                id: 72,
+                question: "Chủ thể của tội phạm là người:",
+                options: [
+                    "Có năng lực trách nhiệm hình sự và đạt độ tuổi luật định",
+                    "Bất kỳ người nào không phân biệt năng lực",
+                    "Chỉ người có tài sản",
+                    "Chỉ người làm công chức"
+                ],
+                correct: 0,
+                explanation: "Người thực hiện hành vi phạm tội, có năng lực trách nhiệm hình sự và đạt độ tuổi luật định."
+            },
+            {
+                id: 73,
+                question: "Mặt chủ quan của tội phạm gồm:",
+                options: [
+                    "Lỗi, động cơ và mục đích phạm tội",
+                    "Hành vi, hậu quả",
+                    "Công cụ, địa điểm",
+                    "Quan hệ xã hội bị xâm hại"
+                ],
+                correct: 0,
+                explanation: "Là diễn biến tâm lý bên trong gồm lỗi, động cơ, mục đích."
+            },
+            {
+                id: 74,
+                question: "Khách thể của tội phạm là:",
+                options: [
+                    "Quan hệ xã hội được luật hình sự bảo vệ nhưng bị xâm hại hoặc đe dọa xâm hại",
+                    "Người thực hiện hành vi",
+                    "Công cụ phạm tội",
+                    "Động cơ phạm tội"
+                ],
+                correct: 0,
+                explanation: "Quan hệ xã hội được luật hình sự bảo vệ nhưng bị tội phạm xâm hại hoặc đe dọa gây thiệt hại."
+            },
+            {
+                id: 75,
+                question: "Cố ý phạm tội có thể là trường hợp người phạm tội:",
+                options: [
+                    "Nhận thức rõ nguy hiểm, thấy trước hậu quả và mong muốn hoặc để mặc hậu quả xảy ra",
+                    "Không thấy trước hậu quả trong mọi trường hợp",
+                    "Không có lỗi",
+                    "Không nhận thức hành vi"
+                ],
+                correct: 0,
+                explanation: "Có hai dạng mô tả trong tài liệu: mong muốn hậu quả xảy ra; hoặc không mong muốn nhưng có ý thức để mặc hậu quả."
+            },
+            {
+                id: 76,
+                question: "Vô ý phạm tội gồm trường hợp:",
+                options: [
+                    "Thấy trước nhưng tin hậu quả không xảy ra/ngăn ngừa được; hoặc không thấy trước dù phải và có thể thấy trước",
+                    "Mong muốn hậu quả xảy ra",
+                    "Để mặc hậu quả xảy ra",
+                    "Không có hành vi"
+                ],
+                correct: 0,
+                explanation: "Gồm vô ý vì quá tự tin và vô ý do cẩu thả theo nội dung mô tả trong tài liệu."
+            },
+            {
+                id: 77,
+                question: "Theo tài liệu, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự:",
+                options: [
+                    "Về mọi tội phạm, trừ trường hợp luật có quy định khác",
+                    "Chỉ về tội ít nghiêm trọng",
+                    "Không phải chịu trách nhiệm",
+                    "Chỉ khi đủ 21 tuổi"
+                ],
+                correct: 0,
+                explanation: "Từ đủ 16 tuổi chịu trách nhiệm về mọi tội phạm trừ quy định khác; từ đủ 14 đến dưới 16 tuổi chịu trách nhiệm đối với một số tội được nêu."
+            },
+            {
+                id: 78,
+                question: "Tài liệu phân loại tội phạm thành:",
+                options: [
+                    "2 loại",
+                    "3 loại",
+                    "4 loại",
+                    "5 loại"
+                ],
+                correct: 2,
+                explanation: "Bốn loại: ít nghiêm trọng, nghiêm trọng, rất nghiêm trọng, đặc biệt nghiêm trọng."
+            },
+            {
+                id: 79,
+                question: "Tội phạm ít nghiêm trọng có mức cao nhất của khung hình phạt:",
+                options: [
+                    "Đến 03 năm tù hoặc phạt tiền/cải tạo không giam giữ",
+                    "Trên 03 đến 07 năm tù",
+                    "Trên 07 đến 15 năm tù",
+                    "Trên 15 năm tù"
+                ],
+                correct: 0,
+                explanation: "Mức cao nhất là phạt tiền, cải tạo không giam giữ hoặc phạt tù đến 03 năm."
+            },
+            {
+                id: 80,
+                question: "Tội phạm nghiêm trọng có mức cao nhất của khung hình phạt:",
+                options: [
+                    "Đến 03 năm tù",
+                    "Trên 03 năm đến 07 năm tù",
+                    "Trên 07 đến 15 năm tù",
+                    "Trên 15 năm đến 20 năm tù"
+                ],
+                correct: 1,
+                explanation: "Từ trên 03 năm tù đến 07 năm tù."
+            },
+            {
+                id: 81,
+                question: "Tội phạm rất nghiêm trọng có mức cao nhất của khung hình phạt:",
+                options: [
+                    "Đến 03 năm tù",
+                    "Trên 03 đến 07 năm tù",
+                    "Trên 07 đến 15 năm tù",
+                    "Trên 15 đến 20 năm tù"
+                ],
+                correct: 2,
+                explanation: "Từ trên 07 năm tù đến 15 năm tù."
+            },
+            {
+                id: 82,
+                question: "Tội phạm đặc biệt nghiêm trọng có mức cao nhất của khung hình phạt:",
+                options: [
+                    "Đến 03 năm tù",
+                    "Trên 03 đến 07 năm tù",
+                    "Trên 07 đến 15 năm tù",
+                    "Trên 15 đến 20 năm tù, tù chung thân hoặc tử hình"
+                ],
+                correct: 3,
+                explanation: "Trên 15 đến 20 năm tù, tù chung thân hoặc tử hình."
+            },
+            {
+                id: 83,
+                question: "Với mỗi tội phạm, Tòa án chỉ có thể áp dụng:",
+                options: [
+                    "Một hình phạt chính",
+                    "Hai hình phạt chính",
+                    "Không có hình phạt chính",
+                    "Nhiều hình phạt chính tùy ý"
+                ],
+                correct: 0,
+                explanation: "Hình phạt chính được tuyên độc lập; mỗi tội phạm chỉ áp dụng một hình phạt chính."
+            },
+            {
+                id: 84,
+                question: "Nội dung nào là hình phạt chính đối với người phạm tội theo tài liệu?",
+                options: [
+                    "Cảnh cáo, phạt tiền, cải tạo không giam giữ, trục xuất, tù có thời hạn, tù chung thân, tử hình",
+                    "Chỉ cấm cư trú",
+                    "Chỉ tịch thu tài sản",
+                    "Chỉ cấm hành nghề"
+                ],
+                correct: 0,
+                explanation: "Các hình phạt chính và bổ sung được liệt kê tại mục 84."
+            },
+            {
+                id: 85,
+                question: "Hình phạt chính đối với pháp nhân thương mại phạm tội gồm:",
+                options: [
+                    "Phạt tiền, đình chỉ hoạt động có thời hạn, đình chỉ hoạt động vĩnh viễn",
+                    "Tử hình, tù chung thân",
+                    "Cảnh cáo, cải tạo không giam giữ",
+                    "Cấm cư trú, quản chế"
+                ],
+                correct: 0,
+                explanation: "Hình phạt chính: phạt tiền, đình chỉ hoạt động có thời hạn/vĩnh viễn; bổ sung: cấm kinh doanh, cấm huy động vốn..."
+            },
+            {
+                id: 86,
+                question: "Theo tài liệu, tử hình không áp dụng đối với:",
+                options: [
+                    "Người dưới 18 tuổi khi phạm tội; phụ nữ có thai; phụ nữ nuôi con dưới 36 tháng; người từ đủ 75 tuổi trở lên",
+                    "Tất cả người dưới 21 tuổi",
+                    "Mọi người lần đầu phạm tội",
+                    "Mọi người trên 60 tuổi"
+                ],
+                correct: 0,
+                explanation: "Các nhóm đối tượng được liệt kê tại mục 86."
+            },
+            {
+                id: 87,
+                question: "Tham nhũng là hành vi của người có chức vụ, quyền hạn lợi dụng chức vụ, quyền hạn:",
+                options: [
+                    "Vì vụ lợi",
+                    "Để học tập",
+                    "Để thực hiện quyền bầu cử",
+                    "Để ký hợp đồng dân sự"
+                ],
+                correct: 0,
+                explanation: "Lợi dụng chức vụ, quyền hạn vì vụ lợi."
+            },
+            {
+                id: 88,
+                question: "Đặc điểm hành vi tham nhũng gồm:",
+                options: [
+                    "Chủ thể có chức vụ/quyền hạn, lợi dụng chức vụ/quyền hạn được giao, mục đích vụ lợi",
+                    "Chủ thể bất kỳ, không cần mục đích",
+                    "Chỉ gây thiệt hại tài sản",
+                    "Chỉ xảy ra trong doanh nghiệp tư nhân"
+                ],
+                correct: 0,
+                explanation: "Chủ thể có chức vụ, quyền hạn; lợi dụng chức vụ, quyền hạn được giao; mục đích vụ lợi."
+            },
+            {
+                id: 89,
+                question: "Hành vi nào được tài liệu liệt kê là tham nhũng?",
+                options: [
+                    "Tham ô tài sản, nhận hối lộ, giả mạo trong công tác vì vụ lợi",
+                    "Đi học đúng giờ",
+                    "Ký hợp đồng dân sự hợp pháp",
+                    "Thực hiện nghĩa vụ thuế"
+                ],
+                correct: 0,
+                explanation: "Gồm tham ô, nhận hối lộ, lạm dụng/lợi dụng chức vụ, lạm quyền, gây ảnh hưởng để trục lợi, giả mạo vì vụ lợi..."
+            },
+            {
+                id: 90,
+                question: "Người tiêu dùng là người mua, sử dụng hàng hóa, dịch vụ nhằm mục đích:",
+                options: [
+                    "Tiêu dùng, sinh hoạt và không vì mục đích thương mại",
+                    "Mua đi bán lại để kiếm lời",
+                    "Sản xuất hàng hóa để kinh doanh",
+                    "Đầu tư tài chính"
+                ],
+                correct: 0,
+                explanation: "Dùng cho tiêu dùng, sinh hoạt của cá nhân, gia đình, cơ quan, tổ chức, không vì mục đích thương mại."
+            },
+            {
+                id: 91,
+                question: "Quyền nào sau đây của người tiêu dùng được nêu trong tài liệu?",
+                options: [
+                    "Được bảo đảm an toàn và được cung cấp thông tin chính xác, đầy đủ về hàng hóa, dịch vụ",
+                    "Không cần nhận thông tin sản phẩm",
+                    "Không được yêu cầu hóa đơn",
+                    "Phải chấp nhận mọi hàng hóa"
+                ],
+                correct: 0,
+                explanation: "Có quyền được bảo đảm an toàn; được cung cấp thông tin chính xác, đầy đủ; được cung cấp hóa đơn, chứng từ, tài liệu liên quan..."
+            },
+            {
+                id: 92,
+                question: "Nghĩa vụ nào sau đây của người tiêu dùng được nêu trong tài liệu?",
+                options: [
+                    "Kiểm tra hàng trước khi nhận; chọn hàng có nguồn gốc rõ ràng; thực hiện hướng dẫn sử dụng",
+                    "Không cần kiểm tra hàng",
+                    "Sử dụng hàng hóa bất kể nguy cơ",
+                    "Không thông báo khi phát hiện hàng không an toàn"
+                ],
+                correct: 0,
+                explanation: "Các nghĩa vụ gồm kiểm tra hàng, lựa chọn hàng rõ nguồn gốc, sử dụng đúng hướng dẫn và thông tin cho cơ quan liên quan khi phát hiện hàng hóa không an toàn..."
+            }
+        ];
+
+        // Trạng thái ứng dụng
+        let currentTopicId = 'all';
+        let activeQuestions = [];      // Danh sách câu hỏi đang hiển thị (đã lọc & có thể đã xáo trộn)
+        let userAnswers = {};          // Lưu trữ câu trả lời theo originalId: { [id]: chosenOptionIndex }
+        let wrongIdsHistory = new Set(); // Lưu các ID câu làm sai để hỗ trợ chế độ "Chỉ làm lại các câu sai"
+        let wrongOnlyMode = false;
+        const LETTERS = ['A', 'B', 'C', 'D'];
+
+        // Xáo trộn mảng theo thuật toán Fisher-Yates
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Xây dựng bộ câu hỏi theo chuyên đề và tùy chọn xáo trộn
+        function buildQuestionSet({ shouldShuffle = false, onlyWrong = false } = {}) {
+            const topic = TOPICS.find(t => t.id === currentTopicId) || TOPICS[0];
+            let pool = RAW_QUESTIONS.filter(q => q.id >= topic.min && q.id <= topic.max);
+
+            if (onlyWrong) {
+                const filteredWrong = pool.filter(q => wrongIdsHistory.has(q.id));
+                if (filteredWrong.length === 0) {
+                    showToast('Hiện chưa có câu sai nào trong phạm vi này!');
+                    document.getElementById('toggle-wrong-only').checked = false;
+                    wrongOnlyMode = false;
+                } else {
+                    pool = filteredWrong;
+                }
+            }
+
+            if (shouldShuffle) {
+                pool = shuffleArray(pool);
+            }
+
+            activeQuestions = pool.map(q => {
+                const mappedOpts = q.options.map((text, idx) => ({
+                    text,
+                    isCorrect: idx === q.correct
+                }));
+                const finalOpts = shouldShuffle ? shuffleArray(mappedOpts) : mappedOpts;
+                const newCorrectIndex = finalOpts.findIndex(o => o.isCorrect);
+
+                return {
+                    ...q,
+                    options: finalOpts.map(o => o.text),
+                    correct: newCorrectIndex
+                };
+            });
+        }
+
+        // Chọn chuyên đề ôn tập
+        function selectTopic(topicId) {
+            currentTopicId = topicId;
+            userAnswers = {};
+            wrongOnlyMode = false;
+            document.getElementById('toggle-wrong-only').checked = false;
+            buildQuestionSet({ shouldShuffle: false, onlyWrong: false });
+            renderTopicFilters();
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Xáo trộn câu hỏi & Làm lại
+        function shuffleAndRestart(onlyWrong = false) {
+            closeModal();
+
+            if (onlyWrong) {
+                // Cập nhật danh sách câu sai từ lượt làm vừa rồi trước khi reset
+                activeQuestions.forEach(q => {
+                    const ans = userAnswers[q.id];
+                    if (ans !== undefined && ans !== q.correct) {
+                        wrongIdsHistory.add(q.id);
+                    }
+                });
+
+                if (wrongIdsHistory.size === 0) {
+                    showToast('Tuyệt vời! Bạn không có câu sai nào cần làm lại.');
+                    return;
+                }
+                wrongOnlyMode = true;
+                document.getElementById('toggle-wrong-only').checked = true;
+            } else {
+                wrongOnlyMode = false;
+                document.getElementById('toggle-wrong-only').checked = false;
+            }
+
+            userAnswers = {};
+            buildQuestionSet({ shouldShuffle: true, onlyWrong: wrongOnlyMode });
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(wrongOnlyMode
+                ? `Đã xáo trộn ${activeQuestions.length} câu sai để bạn ôn lại!`
+                : 'Đã xáo trộn toàn bộ thứ tự câu hỏi và 4 đáp án A, B, C, D!');
+        }
+
+        // Xử lý bật/tắt checkbox "Chỉ làm lại các câu sai"
+        function handleWrongOnlyToggle(checked) {
+            if (checked) {
+                // Thu thập các câu sai hiện tại
+                activeQuestions.forEach(q => {
+                    const ans = userAnswers[q.id];
+                    if (ans !== undefined && ans !== q.correct) {
+                        wrongIdsHistory.add(q.id);
+                    }
+                });
+
+                const topic = TOPICS.find(t => t.id === currentTopicId) || TOPICS[0];
+                const hasWrongInTopic = RAW_QUESTIONS.some(q => q.id >= topic.min && q.id <= topic.max && wrongIdsHistory.has(q.id));
+
+                if (!hasWrongInTopic) {
+                    showToast('Bạn chưa làm sai câu nào trong phạm vi này!');
+                    document.getElementById('toggle-wrong-only').checked = false;
+                    wrongOnlyMode = false;
+                    return;
+                }
+                wrongOnlyMode = true;
+                userAnswers = {};
+                buildQuestionSet({ shouldShuffle: true, onlyWrong: true });
+                renderAll();
+                showToast(`Đang hiển thị ${activeQuestions.length} câu làm sai.`);
+            } else {
+                wrongOnlyMode = false;
+                userAnswers = {};
+                buildQuestionSet({ shouldShuffle: false, onlyWrong: false });
+                renderAll();
+            }
+        }
+
+        // Chọn đáp án của một câu hỏi
+        function chooseAnswer(qId, optIdx) {
+            // Đã trả lời thì khóa lại
+            if (userAnswers[qId] !== undefined) return;
+
+            userAnswers[qId] = optIdx;
+            const qObj = activeQuestions.find(q => q.id === qId);
+            if (qObj) {
+                if (optIdx !== qObj.correct) {
+                    wrongIdsHistory.add(qId);
+                } else {
+                    wrongIdsHistory.delete(qId);
+                }
+            }
+
+            // Cập nhật lại card câu hỏi đó, bảng điều hướng và thanh thống kê
+            updateSingleQuestionCard(qId);
+            renderNavigator();
+            updateStatistics();
+
+            // Kiểm tra hoàn thành toàn bộ danh sách đang làm
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount === activeQuestions.length && activeQuestions.length > 0) {
+                setTimeout(() => {
+                    openCompletionModal();
+                }, 400);
+            }
+        }
+
+        // Escape HTML an toàn
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Render các nút lọc chuyên đề
+        function renderTopicFilters() {
+            const container = document.getElementById('topic-filters');
+            container.innerHTML = TOPICS.map(t => {
+                const isActive = t.id === currentTopicId;
+                const cls = isActive
+                    ? 'bg-sky-600 text-white border-sky-600 shadow-sm shadow-sky-200'
+                    : 'bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border-slate-200';
+                return `
+                    <button type="button" onclick="selectTopic('${t.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${cls}">
+                        ${escapeHTML(t.label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Tạo nội dung HTML bên trong một thẻ câu hỏi
+        function buildQuestionCardInnerHTML(q, displayIndex) {
+            const chosenIdx = userAnswers[q.id];
+            const isAnswered = chosenIdx !== undefined;
+            const isCorrect = isAnswered && chosenIdx === q.correct;
+
+            let badgeHTML = '';
+            if (isAnswered) {
+                badgeHTML = isCorrect
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 animate-fade-in">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        Đúng
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 animate-fade-in">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        Sai
+                       </span>`;
+            }
+
+            const optionsHTML = q.options.map((optText, idx) => {
+                let rowCls = 'bg-slate-50/80 hover:bg-sky-50/70 border-slate-200 hover:border-sky-300 text-slate-800 cursor-pointer';
+                let letterCls = 'bg-white border-slate-300 text-slate-600 group-hover:border-sky-400 group-hover:text-sky-600';
+                let rightIcon = '';
+
+                if (isAnswered) {
+                    if (idx === q.correct) {
+                        rowCls = 'bg-emerald-600 border-emerald-600 text-white font-semibold shadow-sm cursor-default';
+                        letterCls = 'bg-white text-emerald-700 border-white';
+                        rightIcon = `<svg class="w-5 h-5 text-white shrink-0 ml-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+                    } else if (idx === chosenIdx) {
+                        rowCls = 'bg-rose-600 border-rose-600 text-white font-semibold shadow-sm cursor-default';
+                        letterCls = 'bg-white text-rose-700 border-white';
+                        rightIcon = `<svg class="w-5 h-5 text-white shrink-0 ml-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+                    } else {
+                        rowCls = 'bg-slate-50/50 border-slate-200/70 text-slate-400 opacity-75 cursor-default';
+                        letterCls = 'bg-slate-100 border-slate-200 text-slate-400';
+                    }
+                }
+
+                return `
+                    <button type="button"
+                        onclick="chooseAnswer(${q.id}, ${idx})"
+                        ${isAnswered ? 'disabled' : ''}
+                        class="group w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all duration-200 flex items-start sm:items-center gap-3.5 ${rowCls}">
+                        <span class="w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 transition-colors ${letterCls}">
+                            ${LETTERS[idx]}
+                        </span>
+                        <span class="flex-1 text-sm sm:text-[15px] leading-snug">${escapeHTML(optText)}</span>
+                        ${rightIcon}
+                    </button>
+                `;
+            }).join('');
+
+            const explanationHTML = isAnswered ? `
+                <div class="mt-4 p-4 rounded-xl animate-fade-in border ${
+                    isCorrect
+                        ? 'bg-emerald-50/80 border-emerald-200 text-emerald-950'
+                        : 'bg-amber-50/90 border-amber-200 text-slate-800'
+                }">
+                    <div class="flex items-start gap-2.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 mt-0.5 ${isCorrect ? 'text-emerald-600' : 'text-amber-600'}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <div class="text-xs sm:text-sm leading-relaxed space-y-1">
+                            <p class="font-bold ${isCorrect ? 'text-emerald-800' : 'text-amber-800'}">
+                                ${isCorrect ? 'Giải thích theo tài liệu:' : `Đáp án đúng là ${LETTERS[q.correct]}. Giải thích:`}
+                            </p>
+                            <p class="text-slate-700">${escapeHTML(q.explanation)}</p>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold">
+                            Câu ${displayIndex + 1}
+                        </span>
+                        <span class="text-xs font-medium text-slate-400">
+                            (Mục #${q.id} trong tài liệu)
+                        </span>
+                    </div>
+                    ${badgeHTML}
+                </div>
+
+                <h3 class="text-base sm:text-[17px] font-bold text-slate-900 leading-snug mb-3.5">
+                    ${escapeHTML(q.question)}
+                </h3>
+
+                <div class="space-y-2.5">
+                    ${optionsHTML}
+                </div>
+
+                ${explanationHTML}
+            `;
+        }
+
+        // Cập nhật riêng 1 thẻ câu hỏi khi người dùng chọn đáp án (giữ nguyên vị trí cuộn mượt mà)
+        function updateSingleQuestionCard(qId) {
+            const index = activeQuestions.findIndex(q => q.id === qId);
+            if (index === -1) return;
+            const cardEl = document.getElementById(`question-card-${qId}`);
+            if (!cardEl) return;
+
+            const chosenIdx = userAnswers[qId];
+            const isCorrect = chosenIdx === activeQuestions[index].correct;
+            cardEl.className = `scroll-mt-28 bg-white rounded-2xl p-5 sm:p-6 border transition-all duration-300 shadow-sm ${
+                isCorrect ? 'border-emerald-300 shadow-emerald-100/50' : 'border-rose-300 shadow-rose-100/50'
+            }`;
+            cardEl.innerHTML = buildQuestionCardInnerHTML(activeQuestions[index], index);
+        }
+
+        // Render toàn bộ danh sách câu hỏi
+        function renderQuestionsList() {
+            const listEl = document.getElementById('questions-list');
+            listEl.innerHTML = '';
+
+            activeQuestions.forEach((q, idx) => {
+                const chosenIdx = userAnswers[q.id];
+                const isAnswered = chosenIdx !== undefined;
+                const isCorrect = isAnswered && chosenIdx === q.correct;
+
+                const article = document.createElement('article');
+                article.id = `question-card-${q.id}`;
+                article.className = `scroll-mt-28 bg-white rounded-2xl p-5 sm:p-6 border transition-all duration-300 shadow-sm ${
+                    isAnswered
+                        ? (isCorrect ? 'border-emerald-300 shadow-emerald-100/50' : 'border-rose-300 shadow-rose-100/50')
+                        : 'border-slate-200/90 hover:border-slate-300'
+                }`;
+                article.innerHTML = buildQuestionCardInnerHTML(q, idx);
+                listEl.appendChild(article);
+            });
+        }
+
+        // Render bảng điều hướng nhanh số thứ tự câu
+        function renderNavigator() {
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = activeQuestions.map((q, idx) => {
+                const chosenIdx = userAnswers[q.id];
+                let btnCls = 'bg-slate-100 hover:bg-sky-100 text-slate-700 border-slate-200';
+                if (chosenIdx !== undefined) {
+                    btnCls = chosenIdx === q.correct
+                        ? 'bg-emerald-500 text-white border-emerald-600 font-bold'
+                        : 'bg-rose-500 text-white border-rose-600 font-bold';
+                }
+
+                return `
+                    <button type="button" onclick="scrollToQuestion(${q.id})"
+                        title="Câu ${idx + 1} (Mục #${q.id})"
+                        class="h-9 rounded-lg border text-xs font-semibold transition-all cursor-pointer flex items-center justify-center ${btnCls}">
+                        ${idx + 1}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Cuộn mượt tới câu hỏi được chọn từ mục lục
+        function scrollToQuestion(qId) {
+            const el = document.getElementById(`question-card-${qId}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // Đóng drawer trên mobile nếu đang mở
+            const drawer = document.getElementById('navigator-drawer');
+            if (!drawer.classList.contains('hidden') && window.innerWidth < 1024) {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // Bật/tắt bảng điều hướng nhanh trên màn hình nhỏ
+        function toggleMobileNav() {
+            const drawer = document.getElementById('navigator-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        // Cập nhật tất cả số liệu thống kê (Header & Tổng kết cuối trang)
+        function updateStatistics() {
+            const total = activeQuestions.length;
+            let answered = 0;
+            let correct = 0;
+            let wrong = 0;
+
+            activeQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans !== undefined) {
+                    answered++;
+                    if (ans === q.correct) correct++;
+                    else wrong++;
+                }
+            });
+
+            const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+            const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            // Header
+            document.getElementById('stat-progress').textContent = `${answered}/${total}`;
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-score10').textContent = score10;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Bảng tổng kết cuối trang
+            document.getElementById('bottom-correct').textContent = correct;
+            document.getElementById('bottom-total').textContent = total;
+            document.getElementById('bottom-score10').textContent = score10;
+            document.getElementById('bottom-wrong-count').textContent = wrongIdsHistory.size;
+        }
+
+        // Mở modal chúc mừng khi hoàn thành toàn bộ câu hỏi
+        function openCompletionModal() {
+            const total = activeQuestions.length;
+            let correct = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) correct++;
+            });
+            const wrong = total - correct;
+            const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : '0.0';
+            const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            document.getElementById('modal-score10').textContent = score10;
+            document.getElementById('modal-correct').textContent = correct;
+            document.getElementById('modal-total').textContent = total;
+            document.getElementById('modal-stat-correct').textContent = correct;
+            document.getElementById('modal-stat-wrong').textContent = wrong;
+            document.getElementById('modal-stat-percent').textContent = `${pct}%`;
+
+            const btnWrong = document.getElementById('modal-btn-wrong');
+            if (wrong === 0 && wrongIdsHistory.size === 0) {
+                btnWrong.classList.add('hidden');
+            } else {
+                btnWrong.classList.remove('hidden');
+            }
+
+            const modal = document.getElementById('completion-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('completion-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Hiển thị thông báo Toast
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        // Render toàn bộ giao diện
+        function renderAll() {
+            renderQuestionsList();
+            renderNavigator();
+            updateStatistics();
+        }
+
+        // Khởi chạy ứng dụng khi tải trang xong
+        window.addEventListener('DOMContentLoaded', () => {
+            buildQuestionSet({ shouldShuffle: false, onlyWrong: false });
+            renderTopicFilters();
+            renderAll();
+        });
+    </script>
+</body>
+</html>
